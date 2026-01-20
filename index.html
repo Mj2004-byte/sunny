@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Assistant</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+        }
+        .chat-container {
+            width: 300px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .chat-box {
+            height: 200px;
+            overflow-y: auto;
+            border-bottom: 1px solid #ccc;
+            margin-bottom: 10px;
+            padding: 5px;
+        }
+        input {
+            width: 80%;
+            padding: 5px;
+        }
+        button {
+            padding: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <img src="https://th.bing.com/th/id/R.ce02c1908a657cb2e26e58ea321dae34?rik=472kBVAN7Xic7g&riu=http%3a%2f%2fwww.reckontalk.com%2fwp-content%2fuploads%2f2015%2f04%2f15-Sunny-Leones-Rare-Unseen-Pictures-Childhood-Family-Pics-6.jpg&ehk=dThtfMFpCUXr0Bacj6CHc0%2bOqEYe0SsadunVcFNiSgE%3d&risl=&pid=ImgRa" height="250px">
+        
+        <div class="chat-box" id="chatBox"></div>
+        <input type="text" id="userInput" placeholder="Type a message...">
+        <button onclick="sendMessage()">Send</button>
+        <button onclick="startVoiceRecognition()">🎤</button>
+    </div>
+
+    <script>
+        function sendMessage() {
+            let inputField = document.getElementById("userInput");
+            let userMessage = inputField.value;
+            if (userMessage.trim() === "") return;
+            
+            displayMessage("You: " + userMessage);
+            inputField.value = "";
+            setTimeout(() => processMessage(userMessage), 500);
+        }
+
+        function processMessage(message) {
+            let response;
+            message = message.toLowerCase();
+            
+            if (message.includes("you looking hot")) {
+                response = "manish aap bahut naughty hai";
+            } else if (message.includes("what are you doing")) {
+                response = " manish me apko yad kar rhi hu " ;
+
+            } else if (message.includes("i want a kiss")) {
+                response = "   manish aap tharki ho  💋  " ;
+                
+            
+            } 
+            
+           
+                
+           
+                
+            else if (message.includes("do you want sex")) {
+                response = "    ok but protection mt bhulna" ;
+            }
+                
+                
+            else {
+                response = "manish me nhi smjh pa rhi hu";
+            }
+            
+            displayMessage("Assistant: " + response);
+        }
+
+        function displayMessage(message) {
+            let chatBox = document.getElementById("chatBox");
+            let messageElement = document.createElement("div");
+            messageElement.textContent = message;
+            chatBox.appendChild(messageElement);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function startVoiceRecognition() {
+            let recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.onstart = function() {
+                displayMessage("Listening...");
+            };
+            recognition.onresult = function(event) {
+                let transcript = event.results[0][0].transcript;
+                displayMessage("You: " + transcript);
+                processMessage(transcript);
+            };
+            recognition.start();
+        }
+    </script>
+</body>
+</html>
